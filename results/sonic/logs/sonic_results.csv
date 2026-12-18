@@ -1,0 +1,16 @@
+tag,n_evals,last,best,best_epoch,host,finished_utc
+semicdvl_whu5_rep1,80,81.79,82.56,68,sonicgpu6 A100-PCIE-40GB,2026-12-07 17:06:01
+semicdvl_whu5_rep2,80,80.72,80.89,78,sonicgpu6 A100-PCIE-40GB,2026-12-07 22:26:46
+semicdvl_whu5_rep3,80,79.69,82.12,46,sonicgpu6 A100-PCIE-40GB,2026-12-08 03:46:00 (exit-time SIGABRT; kept, rule 12-05)
+um_official_levir5_rep1,80,80.40,80.81,51,sonicgpu6 A100-PCIE-40GB,2026-12-08 09:56:15
+um_official_levir5_rep3,80,78.84,79.94,43,sonicgpu6 A100-PCIE-40GB,2026-12-08 17:13:54
+um_official_whu5_rep1,80,79.13,80.26,62,sonicgpu6 A100-PCIE-40GB,2026-12-08 22:00:02
+um_official_whu5_rep3,80,78.03,80.34,50,sonicgpu6 A100-PCIE-40GB,2026-12-09 03:51:09
+um_official_levir5_rep2,80,79.96,80.87,52,sonicgpu7 A100-PCIE-40GB,2026-12-09 06:46:41 (rerun 1331891_2)
+um_official_whu5_rep2,80,80.56,81.91,46,sonicgpu6 A100-PCIE-40GB,Wed  9 Dec 16:59:14 UTC 2026
+um_signed_whu5_rep1,80,15.73,67.53,9,sonicgpu7 A100-PCIE-40GB,Wed  9 Dec 17:26:51 UTC 2026
+um_signed_whu5_rep2,80,33.72,71.64,23,sonicgpu7 A100-PCIE-40GB,Thu 10 Dec 02:07:46 UTC 2026 (rerun 1337475_2)
+um_signed_whu5_rep3,80,75.62,76.58,65,sonicgpu7 A100-PCIE-40GB,Thu 10 Dec 03:41:36 UTC 2026 (rerun 1337475_3)
+um_signed_levir5_rep1,80,81.60,81.85,71,sonicgpu6 A100-PCIE-40GB,Thu 10 Dec 05:56:00 UTC 2026 (1337476_1)
+um_signed_levir5_rep3,80,81.99,81.99,77,sonicgpu6 A100-PCIE-40GB,Thu 10 Dec 12:15:35 UTC 2026 (1337476_3)
+um_signed_levir5_rep2,80,81.91,82.00,72,sonicgpu6 A100-PCIE-40GB,Thu 10 Dec 12:18:10 UTC 2026 (1337476_2; host from squeue 12:17)

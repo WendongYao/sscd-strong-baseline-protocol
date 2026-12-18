@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\centering
+\caption{Official UniMatch code with and without \texttt{.abs()} (5\% labels, 3 reruns).}
+\label{tab:mech_official}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Dataset & Official UniMatch & Best epoch IoU & Last epoch IoU & Best $-$ last & n \\
+\midrule
+LEVIR-CD & .abs() kept (as released) & 80.54 $\pm$ 0.52 & 79.73 $\pm$ 0.80 & 0.81 $\pm$ 0.36 & 3 \\
+LEVIR-CD & .abs() removed & 81.95 $\pm$ 0.08 & 81.83 $\pm$ 0.21 & 0.11 $\pm$ 0.13 & 3 \\
+WHU-CD & .abs() kept (as released) & 80.84 $\pm$ 0.93 & 79.24 $\pm$ 1.27 & 1.60 $\pm$ 0.63 & 3 \\
+WHU-CD & .abs() removed & 71.92 $\pm$ 4.53 & 41.69 $\pm$ 30.73 & 30.23 $\pm$ 26.28 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}

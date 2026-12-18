@@ -1,0 +1,2 @@
+tag,last_iou,best_iou,best_epoch,n_evals,seconds,exp_dir
+semicdvl_smoke_levir5,63.85,63.85,0,1,407,exp/exp-47/261205-0747_levir-5%-256_vlm-lighthead-r50_dm_fixmatch-095-disdrop-plev-ma-ce-uce_org-2e-02_1x1x8_eor_v0-10_6b932

@@ -1,0 +1,7 @@
+Configuration,Method,IoU,Precision,Recall
+"config 1 (failed, disclosed)",Supervised,36.45 ± 1.46,82.41 ± 1.55,39.53 ± 1.68
+"config 1 (failed, disclosed)",FixMatch-style,43.22 ± 3.33,91.93 ± 1.21,44.95 ± 3.70
+"config 1 (failed, disclosed)",UniMatch-style,54.67 ± 6.05,74.31 ± 10.80,67.66 ± 1.63
+config 2 (reported),Supervised,64.95 ± 2.96,91.82 ± 0.99,68.91 ± 2.79
+config 2 (reported),FixMatch-style,79.07 ± 0.32,94.62 ± 1.19,82.80 ± 0.86
+config 2 (reported),UniMatch-style,78.68 ± 0.58,92.46 ± 1.16,84.10 ± 1.53

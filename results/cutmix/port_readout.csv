@@ -1,0 +1,5 @@
+dataset,comparison,d42,d43,d44,mean,sd_sum,verdict
+levir,cm-sup,1.634,1.47,1.611,1.572,0.24,measurable gain
+levir,cm-fm,-0.714,-0.577,-0.456,-0.582,0.14,worse
+whu,cm-sup,-0.418,3.041,-3.41,-0.263,4.827,no measurable gain
+whu,cm-fm,-8.636,-7.444,-14.664,-10.248,4.273,worse

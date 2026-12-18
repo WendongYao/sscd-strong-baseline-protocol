@@ -1,0 +1,28 @@
+\begin{table*}[!t]
+\centering
+\caption{IoU (\%, mean $\pm$ sd over seeds 42/43/44, last epoch, test). Marks vs.\ supervised: $\uparrow$ higher, $\downarrow$ lower, $\approx$ indistinguishable (paired rule).}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{lccccccccc}
+\toprule
+Dataset & Encoder & Ratio & Supervised & FixMatch-style & UniMatch-style & UM vs FM & 100\% upper & H & FM share of H \\
+\midrule
+LEVIR-CD & R50 & 5\% & 76.06 $\pm$ 0.13 & 78.21 $\pm$ 0.03$^{\uparrow}$ & 79.03 $\pm$ 0.08$^{\uparrow}$ & +0.82 $^{\uparrow}$ & 83.35 & 7.29 & 0.30 \\
+LEVIR-CD & R50 & 10\% & 78.38 $\pm$ 0.11 & 79.79 $\pm$ 0.09$^{\uparrow}$ & 80.35 $\pm$ 0.14$^{\uparrow}$ & +0.56 $^{\uparrow}$ & 83.35 & 4.97 & 0.28 \\
+LEVIR-CD & R50 & 20\% & 79.75 $\pm$ 0.07 & 80.83 $\pm$ 0.15$^{\uparrow}$ & 81.19 $\pm$ 0.04$^{\uparrow}$ & +0.36 $^{\uparrow}$ & 83.35 & 3.60 & 0.30 \\
+LEVIR-CD & R50 & 40\% & 81.02 $\pm$ 0.15 & 81.57 $\pm$ 0.02$^{\uparrow}$ & 81.69 $\pm$ 0.17$^{\uparrow}$ & +0.12 $^{\approx}$ & 83.35 & 2.33 & 0.24 \\
+WHU-CD & R50 & 5\% & 63.66 $\pm$ 1.08 & 73.65 $\pm$ 0.53$^{\uparrow}$ & 38.72 $\pm$ 2.45$^{\downarrow}$ & $-$34.93 $^{\downarrow}$ & 88.89 & 25.23 & 0.40 \\
+WHU-CD & R50 & 10\% & 60.60 $\pm$ 1.21 & 76.77 $\pm$ 0.56$^{\uparrow}$ & 68.28 $\pm$ 0.21$^{\uparrow}$ & $-$8.49 $^{\downarrow}$ & 88.89 & 28.29 & 0.57 \\
+WHU-CD & R50 & 20\% & 76.40 $\pm$ 0.17 & 79.84 $\pm$ 0.37$^{\uparrow}$ & 24.41 $\pm$ 3.49$^{\downarrow}$ & $-$55.44 $^{\downarrow}$ & 88.89 & 12.49 & 0.28 \\
+WHU-CD & R50 & 40\% & 79.61 $\pm$ 1.36 & 82.41 $\pm$ 0.31$^{\uparrow}$ & 78.09 $\pm$ 0.30$^{\approx}$ & $-$4.32 $^{\downarrow}$ & 88.89 & 9.28 & 0.30 \\
+CDD & R50 & 5\% & 74.37 $\pm$ 0.13 & 74.80 $\pm$ 0.46$^{\approx}$ & 76.24 $\pm$ 0.54$^{\uparrow}$ & +1.44 $^{\uparrow}$ & 93.65 & 19.27 & 0.02 \\
+CDD & R50 & 10\% & 78.67 $\pm$ 0.10 & 78.47 $\pm$ 0.17$^{\approx}$ & 79.88 $\pm$ 0.05$^{\uparrow}$ & +1.41 $^{\uparrow}$ & 93.65 & 14.97 & $-$0.01 \\
+CDD & R50 & 20\% & 82.21 $\pm$ 0.22 & 80.94 $\pm$ 0.17$^{\downarrow}$ & 82.51 $\pm$ 0.51$^{\approx}$ & +1.57 $^{\uparrow}$ & 93.65 & 11.44 & $-$0.11 \\
+CDD & R50 & 40\% & 83.62 $\pm$ 0.04 & 81.73 $\pm$ 0.08$^{\downarrow}$ & 83.22 $\pm$ 0.09$^{\downarrow}$ & +1.50 $^{\uparrow}$ & 93.65 & 10.02 & $-$0.19 \\
+LEVIR-CD & Swin-T & 5\% & 79.47 $\pm$ 0.01 & 80.85 $\pm$ 0.30$^{\uparrow}$ & 81.39 $\pm$ 0.34$^{\uparrow}$ & +0.54 $^{\approx}$ & 84.59 & 5.11 & 0.27 \\
+WHU-CD & Swin-T & 5\% & 71.95 $\pm$ 1.05 & 78.03 $\pm$ 0.59$^{\uparrow}$ & 78.63 $\pm$ 0.62$^{\uparrow}$ & +0.60 $^{\approx}$ & 90.00 & 18.05 & 0.34 \\
+CLCD & R50 & 10\% & 34.75 $\pm$ 0.37 & 46.06 $\pm$ 2.17$^{\uparrow}$ & 44.70 $\pm$ 1.24$^{\uparrow}$ & $-$1.36 $^{\approx}$ & 60.53 & 25.78 & 0.44 \\
+GVLM & R50 & 10\% & 76.10 $\pm$ 0.52 & 77.16 $\pm$ 0.65$^{\approx}$ & 77.92 $\pm$ 0.51$^{\uparrow}$ & +0.77 $^{\approx}$ & 81.10 & 5.00 & 0.21 \\
+\bottomrule
+\end{tabular}
+\end{table*}

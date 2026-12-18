@@ -1,0 +1,31 @@
+#!/bin/bash -l
+#SBATCH -J svsl
+#SBATCH --gres=gpu:1
+#SBATCH -c 8
+#SBATCH -t 12:00:00
+#SBATCH -o logs/slurm_%x_%A_%a.out
+# PLAN_CN.md 2026-12-09 17:58 (LEVIR control of 12:40): official UniMatch with the two .abs() removed (remote-sensing-signed), LEVIR 5%,
+# array 1-3 = 3 independent repeats. Identical to job_um_local.sh otherwise (node-local data copy, same config and split).
+S=$HOME/scratch/sv; cd $S/UniMatch/more-scenarios/remote-sensing-signed
+export PATH=$S/bin:$S/env/bin:$PATH   # 12-07: conda activate fails in batch jobs; compute nodes have no git (bin/git answers only rev-parse HEAD)
+unset SLURM_JOB_ID SLURM_JOBID   # 12-07: launch as in the local runs (torch.distributed.launch), not via the code's srun branch
+export MPLBACKEND=Agg
+nvidia-smi --query-gpu=name,memory.total --format=csv; which python git; python -c "import torch; print(torch.__version__, torch.cuda.get_device_name(0))"
+D=levir; TAG=um_signed_levir5_rep$SLURM_ARRAY_TASK_ID; C=configs/sonic_levir.yaml
+sed -n 42,43p model/semseg/deeplabv3plus.py
+# 12-09: three runs on sonicgpu6 stopped on "Remote I/O error" reading images from /scratch. Same run, but the data folder is
+# first copied to the node's local disk and a copy of the config points data_root there. Training and splits are unchanged.
+L=${TMPDIR:-/tmp}/um_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}; mkdir -p $L
+DR=$(grep -E '^data_root:' $C | awk '{print $2}'); df -h $L | tail -1
+cp -rL "$DR" $L/data || { echo "local copy failed"; exit 1; }
+echo "copied $(find $L/data -type f | wc -l) files from $DR to $L/data"
+sed -E "s#^data_root:.*#data_root: $L/data#" $C > $L/config.yaml; diff $C $L/config.yaml; C=$L/config.yaml
+trap 'rm -rf $L' EXIT
+E=$(grep -E '^epochs:' $C | awk '{print $2}'); SP=exp/$TAG; mkdir -p $SP; PORT=$((20000 + RANDOM % 20000))
+echo "$TAG on $(hostname) $(date -u)"
+python -m torch.distributed.launch --nproc_per_node=1 --master_addr=localhost --master_port=$PORT unimatch.py \
+  --config=$C --labeled-id-path splits/$D/5%/labeled.txt --unlabeled-id-path splits/$D/5%/unlabeled.txt \
+  --save-path $SP --port $PORT > $S/logs/$TAG.log 2>&1; RC=$?
+N=$(grep -c '\*\*\*\*\* Evaluation \*\*\*\*\* >>>> Changed IoU:' $S/logs/$TAG.log)
+echo "$TAG exit $RC, evaluations $N of $E $(date -u)" | tee -a $S/logs/$TAG.log
+[ "$N" = "$E" ] || exit 1   # an exit-time crash after all evaluations still counts (rule of 12-05)

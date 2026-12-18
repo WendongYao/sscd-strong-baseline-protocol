@@ -1,0 +1,19 @@
+source: UniMatch official repo (commit 0324f3dd), more-scenarios/remote-sensing/training-logs; per-epoch changed-class IoU on the TEST list
+LEVIR-CD  DeepLabv3Plus  10%  epochs  80  last  81.29  best  81.96 (epoch 68)  best-last  0.67
+LEVIR-CD  DeepLabv3Plus  20%  epochs  80  last  81.21  best  81.72 (epoch 47)  best-last  0.51
+LEVIR-CD  DeepLabv3Plus  40%  epochs  80  last  81.64  best  82.12 (epoch 50)  best-last  0.48
+LEVIR-CD  DeepLabv3Plus  5%   epochs  80  last  80.29  best  80.69 (epoch 65)  best-last  0.40
+LEVIR-CD  PSPNet         10%  epochs  80  last  78.53  best  78.99 (epoch 51)  best-last  0.46
+LEVIR-CD  PSPNet         20%  epochs  80  last  78.74  best  79.04 (epoch 47)  best-last  0.30
+LEVIR-CD  PSPNet         40%  epochs  80  last  77.39  best  78.15 (epoch 48)  best-last  0.76
+LEVIR-CD  PSPNet         5%   epochs  80  last  74.19  best  75.64 (epoch 45)  best-last  1.45
+WHU-CD    DeepLabv3Plus  10%  epochs  80  last  80.63  best  81.66 (epoch 40)  best-last  1.03
+WHU-CD    DeepLabv3Plus  20%  epochs  80  last  79.04  best  81.72 (epoch 28)  best-last  2.68
+WHU-CD    DeepLabv3Plus  40%  epochs  80  last  84.48  best  85.05 (epoch 52)  best-last  0.57
+WHU-CD    DeepLabv3Plus  5%   epochs  80  last  79.96  best  80.18 (epoch 73)  best-last  0.22
+WHU-CD    PSPNet         10%  epochs  80  last  75.51  best  78.92 (epoch 34)  best-last  3.41
+WHU-CD    PSPNet         20%  epochs  80  last  75.02  best  82.93 (epoch 32)  best-last  7.91
+WHU-CD    PSPNet         40%  epochs  80  last  84.13  best  84.41 (epoch 65)  best-last  0.28
+WHU-CD    PSPNet         5%   epochs  80  last  71.49  best  77.49 (epoch 36)  best-last  6.00
+DeepLabv3Plus mean best-last 0.82 max 2.68
+PSPNet mean best-last 2.57 max 7.91

@@ -1,0 +1,16 @@
+Dataset,Paper,Values read from,Formal version,Selection,Lit. sup.,Lit. method,G,A,B,(A+B)/G,Ours sup.,Ours FM gain,Ours UM gain,Formal table checked
+LEVIR,SemiCD,"Bandara & Patel, arXiv 2204.08454v3","IGARSS 2026, pp. 5275-5279, doi:10.1109/IGARSS60577.2026.11730883",val,61.0,72.5,11.5,15.06,0.0,1.31,76.06,2.15,2.98,True
+LEVIR,SemiCD-VL,"Li et al., arXiv 2405.04788v5 (TGRS)","IEEE TGRS 63 (2025), doi:10.1109/TGRS.2024.3512548",test-best,69.3,81.9,12.6,6.76,1.72,0.67,76.06,2.15,2.98,True
+LEVIR,AdaSemiCD,"Ran et al., arXiv 2411.07758v2","IEEE TGRS 63 (2025), doi:10.1109/TGRS.2025.3551504",not stated,61.0,77.7,16.7,15.06,0.0,0.9,76.06,2.15,2.98,True
+LEVIR,GTPC-SSCD,"Xing et al., arXiv 2411.18880v2","IEEE ICME 2025, doi:10.1109/ICME59968.2025.11209264",not stated,71.8,83.2,11.4,4.26,0.0,0.37,76.06,2.15,2.98,True
+WHU,SemiCD,"Bandara & Patel, arXiv 2204.08454v3","IGARSS 2026, pp. 5275-5279, doi:10.1109/IGARSS60577.2026.11730883",val,50.0,65.8,15.8,13.66,0.0,0.86,63.66,9.99,-24.94,True
+WHU,SemiCD-VL,"Li et al., arXiv 2405.04788v5 (TGRS)","IEEE TGRS 63 (2025), doi:10.1109/TGRS.2024.3512548",test-best,54.1,81.8,27.7,9.56,1.12,0.39,63.66,9.99,-24.94,True
+WHU,AdaSemiCD,"Ran et al., arXiv 2411.07758v2","IEEE TGRS 63 (2025), doi:10.1109/TGRS.2025.3551504",not stated,50.0,67.8,17.8,13.66,0.0,0.77,63.66,9.99,-24.94,True
+WHU,GTPC-SSCD,"Xing et al., arXiv 2411.18880v2","IEEE ICME 2025, doi:10.1109/ICME59968.2025.11209264",not stated,41.4,83.0,41.6,22.26,0.0,0.54,63.66,9.99,-24.94,True
+CDD,AdaSemiCD,"Ran et al., arXiv 2411.07758v2","IEEE TGRS 63 (2025), doi:10.1109/TGRS.2025.3551504",not stated,60.4,70.1,9.7,13.97,0.0,1.44,74.37,0.42,1.86,True
+CDD,GTPC-SSCD,"Xing et al., arXiv 2411.18880v2","IEEE ICME 2025, doi:10.1109/ICME59968.2025.11209264",not stated,49.7,76.4,26.7,24.67,0.0,0.92,74.37,0.42,1.86,True
+LEVIR,CutMix-CD,"Shu et al., IEEE TGRS 2025, Table I (verified on IEEE Xplore 2026-12-17)","IEEE TGRS 63 (2025), Art. 4400915, doi:10.1109/TGRS.2024.3520630",not stated (code: validation),65.41,78.21,12.8,10.65,0.0,0.83,76.06,2.15,2.98,True
+LEVIR,"UniMatch V2 (DINOv2-S (DPT), 5%)",IEEE TPAMI 2025 Tab. 14 (verified on IEEE Xplore 2026-12-17),"IEEE TPAMI 47(4), 3031-3048 (2025), doi:10.1109/TPAMI.2025.3528453",not stated,78.1,82.1,4.0,,,,,,,True
+LEVIR,"UniMatch V2 (DINOv2-B (DPT), 5%)",IEEE TPAMI 2025 Tab. 14 (verified on IEEE Xplore 2026-12-17),"IEEE TPAMI 47(4), 3031-3048 (2025), doi:10.1109/TPAMI.2025.3528453",not stated,79.5,83.3,3.8,,,,,,,True
+WHU,"UniMatch V2 (DINOv2-S (DPT), 20%)",IEEE TPAMI 2025 Tab. 14 (verified on IEEE Xplore 2026-12-17),"IEEE TPAMI 47(4), 3031-3048 (2025), doi:10.1109/TPAMI.2025.3528453",not stated,79.5,86.1,6.6,,,,,,,True
+WHU,"UniMatch V2 (DINOv2-S (DPT), 40%)",IEEE TPAMI 2025 Tab. 14 (verified on IEEE Xplore 2026-12-17),"IEEE TPAMI 47(4), 3031-3048 (2025), doi:10.1109/TPAMI.2025.3528453",not stated,82.6,87.6,5.0,,,,,,,True

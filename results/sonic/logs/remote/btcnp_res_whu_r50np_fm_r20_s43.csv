@@ -1,0 +1,2 @@
+tag,dataset,seed,epochs,labelled,lambda_u,tau,cutmix_p,F1,Precision,Recall,cIoU,train_seconds,resumes,peak_gpu_gb
+whu_r50np_fm_r20_s43,whu_semi20,43,158,1189,1.0,0.99,0.5,0.7876402139663696,0.8515118956565857,0.7326819896697998,0.6496753096580505,3250,0,8.31

@@ -1,0 +1,33 @@
+\begin{table*}[!t]
+\centering
+\caption{Difference operator and the WHU-CD collapse.}
+\label{tab:mech}
+\footnotesize
+\begin{tabular}{llcccc}
+\toprule
+\multicolumn{6}{l}{\textit{(a) WHU-CD 5\%, ResNet-50, last epoch, mean $\pm$ sd over 3 seeds}} \\
+\cmidrule(lr){1-6}
+Method & Difference & IoU & F1 & Precision & Recall \\
+\midrule
+Supervised & signed $f_1-f_2$ & 63.66 $\pm$ 1.08 & 77.79 $\pm$ 0.81 & 91.90 $\pm$ 0.27 & 67.45 $\pm$ 1.12 \\
+Supervised & $|f_1-f_2|$ & 59.99 $\pm$ 1.71 & 74.98 $\pm$ 1.33 & 92.07 $\pm$ 0.36 & 63.25 $\pm$ 1.79 \\
+FixMatch-style & signed $f_1-f_2$ & 73.65 $\pm$ 0.53 & 84.82 $\pm$ 0.35 & 91.61 $\pm$ 1.03 & 78.99 $\pm$ 1.36 \\
+FixMatch-style & $|f_1-f_2|$ & 75.74 $\pm$ 0.49 & 86.19 $\pm$ 0.32 & 91.08 $\pm$ 1.62 & 81.82 $\pm$ 0.74 \\
+UniMatch-style & signed $f_1-f_2$ & 38.72 $\pm$ 2.45 & 55.79 $\pm$ 2.55 & 41.31 $\pm$ 2.87 & 86.13 $\pm$ 0.34 \\
+UniMatch-style & $|f_1-f_2|$ & 73.80 $\pm$ 0.26 & 84.93 $\pm$ 0.17 & 85.88 $\pm$ 0.94 & 84.01 $\pm$ 0.99 \\
+UniMatch-style, fixed teacher & signed $f_1-f_2$ & 72.24 $\pm$ 0.23 & 83.88 $\pm$ 0.16 & 94.82 $\pm$ 0.37 & 75.20 $\pm$ 0.48 \\
+  (the fixed teacher itself) & signed $f_1-f_2$ & 68.77 $\pm$ 0.73 & 81.49 $\pm$ 0.51 & 93.76 $\pm$ 0.42 & 72.07 $\pm$ 0.99 \\
+CutMix-CD (port) & signed $f_1-f_2$ & 63.40 $\pm$ 3.74 & 77.56 $\pm$ 2.83 & 72.56 $\pm$ 4.78 & 83.42 $\pm$ 0.35 \\
+CutMix-CD (port) & $|f_1-f_2|$ & 68.27 $\pm$ 3.38 & 81.11 $\pm$ 2.42 & 79.62 $\pm$ 3.90 & 82.71 $\pm$ 0.98 \\
+\midrule
+\multicolumn{6}{l}{\textit{(b) Official UniMatch code, per-epoch test evaluation, 3 reruns}} \\
+\cmidrule(lr){1-6}
+Dataset & Official UniMatch & Best epoch IoU & Last epoch IoU & Best $-$ last & n \\
+\midrule
+LEVIR-CD & .abs() kept (as released) & 80.54 $\pm$ 0.52 & 79.73 $\pm$ 0.80 & 0.81 $\pm$ 0.36 & 3 \\
+LEVIR-CD & .abs() removed & 81.95 $\pm$ 0.08 & 81.83 $\pm$ 0.21 & 0.11 $\pm$ 0.13 & 3 \\
+WHU-CD & .abs() kept (as released) & 80.84 $\pm$ 0.93 & 79.24 $\pm$ 1.27 & 1.60 $\pm$ 0.63 & 3 \\
+WHU-CD & .abs() removed & 71.92 $\pm$ 4.53 & 41.69 $\pm$ 30.73 & 30.23 $\pm$ 26.28 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table*}

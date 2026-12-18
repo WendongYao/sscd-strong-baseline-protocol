@@ -1,0 +1,3 @@
+tag,dataset,seed,epochs,labelled,lambda_u,tau,cutmix_p,F1,Precision,Recall,cIoU,train_seconds,resumes,peak_gpu_gb
+whu_cfsmoke_r50abs_sup,whu_semi5_pilot,42,3,297,0.0,0.99,0.5,0.1625700742006302,0.08852297067642212,0.994149923324585,0.08847688138484955,13,0,8.0
+whu_cfsmoke_r50abs_um,whu_semi5_pilot,42,3,297,1.0,0.95,0.5,0.19473639130592346,0.10986053198575974,0.8562784790992737,0.10787142813205719,42,0,8.55

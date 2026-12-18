@@ -1,0 +1,17 @@
+{
+ "levir_semi5": 0.043,
+ "levir_semi10": 0.04831,
+ "levir_semi20": 0.04325,
+ "levir_semi40": 0.04371,
+ "whu_semi5": 0.01693,
+ "whu_semi10": 0.03018,
+ "whu_semi20": 0.04439,
+ "whu_semi40": 0.0327,
+ "cdd_semi5": 0.12002,
+ "cdd_semi10": 0.1201,
+ "cdd_semi20": 0.12023,
+ "cdd_semi40": 0.12546,
+ "full/levir": 0.04589,
+ "full/whu": 0.04304,
+ "full/cdd": 0.12239
+}

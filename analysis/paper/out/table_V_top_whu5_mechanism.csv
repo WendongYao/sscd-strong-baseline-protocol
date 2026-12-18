@@ -1,0 +1,11 @@
+Method,Difference,IoU,F1,Precision,Recall
+Supervised,signed f1−f2,63.66 ± 1.08,77.79 ± 0.81,91.90 ± 0.27,67.45 ± 1.12
+Supervised,|f1−f2|,59.99 ± 1.71,74.98 ± 1.33,92.07 ± 0.36,63.25 ± 1.79
+FixMatch-style,signed f1−f2,73.65 ± 0.53,84.82 ± 0.35,91.61 ± 1.03,78.99 ± 1.36
+FixMatch-style,|f1−f2|,75.74 ± 0.49,86.19 ± 0.32,91.08 ± 1.62,81.82 ± 0.74
+UniMatch-style,signed f1−f2,38.72 ± 2.45,55.79 ± 2.55,41.31 ± 2.87,86.13 ± 0.34
+UniMatch-style,|f1−f2|,73.80 ± 0.26,84.93 ± 0.17,85.88 ± 0.94,84.01 ± 0.99
+"UniMatch-style, fixed teacher",signed f1−f2,72.24 ± 0.23,83.88 ± 0.16,94.82 ± 0.37,75.20 ± 0.48
+  (the fixed teacher itself),signed f1−f2,68.77 ± 0.73,81.49 ± 0.51,93.76 ± 0.42,72.07 ± 0.99
+CutMix-CD (port),signed f1−f2,63.40 ± 3.74,77.56 ± 2.83,72.56 ± 4.78,83.42 ± 0.35
+CutMix-CD (port),|f1−f2|,68.27 ± 3.38,81.11 ± 2.42,79.62 ± 3.90,82.71 ± 0.98

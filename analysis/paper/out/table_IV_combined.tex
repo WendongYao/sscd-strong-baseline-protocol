@@ -1,0 +1,32 @@
+\begin{table*}[!t]
+\centering
+\caption{Recent methods at 5\% labels.}
+\label{tab:recent}
+\footnotesize
+\begin{tabular}{llccccc}
+\toprule
+\multicolumn{7}{l}{\textit{(a) Ported to the strong R50 baseline, last epoch, 3 seeds}} \\
+\cmidrule(lr){1-7}
+Dataset & Method & IoU & Precision & $\Delta$ vs sup. & $\Delta$ vs FM &  \\
+\midrule
+LEVIR-CD & FixMatch-style & 78.21 $\pm$ 0.03 & 90.86 $\pm$ 0.27 & +2.15 $^{\uparrow}$ & — &  \\
+LEVIR-CD & CutMix-CD (port) & 77.63 $\pm$ 0.11 & 88.50 $\pm$ 0.24 & +1.57 $^{\uparrow}$ & $-$0.58 $^{\downarrow}$ &  \\
+LEVIR-CD & BTC+VL (port) & 78.21 $\pm$ 0.03 & 90.99 $\pm$ 0.14 & +2.15 $^{\uparrow}$ & $-$0.00 $^{\approx}$ &  \\
+WHU-CD & FixMatch-style & 73.65 $\pm$ 0.53 & 91.61 $\pm$ 1.03 & +9.99 $^{\uparrow}$ & — &  \\
+WHU-CD & CutMix-CD (port) & 63.40 $\pm$ 3.74 & 72.56 $\pm$ 4.78 & $-$0.26 $^{\approx}$ & $-$10.25 $^{\downarrow}$ &  \\
+WHU-CD & BTC+VL (port) & 73.89 $\pm$ 0.42 & 91.29 $\pm$ 0.62 & +10.23 $^{\uparrow}$ & +0.25 $^{\approx}$ &  \\
+WHU-CD & CutMix-CD (port), $|f_1-f_2|$ $^{e}$ & 68.27 $\pm$ 3.38 & 79.62 $\pm$ 3.90 & +8.29 $^{\uparrow}$ & $-$7.46 $^{\downarrow}$ &  \\
+\midrule
+\multicolumn{7}{l}{\textit{(b) Official code, unchanged, per-epoch evaluation}} \\
+\cmidrule(lr){1-7}
+Dataset & Method & Reported & Ours best & Ours last & Selection & n \\
+\midrule
+LEVIR-CD & UniMatch (official code) & 80.69 $^{a}$ / 80.7 $^{b}$ & 80.54 $\pm$ 0.52 & 79.73 $\pm$ 0.80 & test & 3 \\
+LEVIR-CD & SemiCD-VL (official code) & 81.9 & 81.59 $\pm$ 0.09 & 79.87 $\pm$ 0.79 & test & 3 \\
+WHU-CD & UniMatch (official code) & 80.18 $^{a}$ / 80.2 $^{b}$ & 80.84 $\pm$ 0.93 & 79.24 $\pm$ 1.27 & test & 3 \\
+WHU-CD & SemiCD-VL (official code) & 81.8 & 81.86 $\pm$ 0.87 & 80.73 $\pm$ 1.05 & test & 3 \\
+LEVIR-CD & CutMix-CD (official code) & 78.21 $^{c}$ & 75.49 $\pm$ 2.02 $^{d}$ & 72.36 $\pm$ 2.25 & validation & 3 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize $^{a}$ Best epoch in the training log released with the official code. $^{b}$ As reported in SemiCD-VL, Table II. $^{c}$ Accepted manuscript, Table I. $^{d}$ Epoch chosen on the validation split, scored on test. $^{e}$ Micro-experiment 1; differences are against the $|f_1-f_2|$ supervised and FixMatch-style models.}
+\end{table*}

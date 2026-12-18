@@ -1,0 +1,2 @@
+tag,dataset,seed,epochs,labelled,lambda_u,tau,cutmix_p,F1,Precision,Recall,cIoU,train_seconds,resumes,peak_gpu_gb
+cm_smoke_levir,levir_semi5_pilot,42,3,356,1.0,0.97,0.0,0.29091522097587585,0.17112772166728973,0.9696807861328125,0.17021694779396057,31,0,8.66

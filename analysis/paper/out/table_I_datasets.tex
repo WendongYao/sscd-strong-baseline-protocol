@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\caption{Datasets and splits. Labelled pairs (changed-pixel share of the labelled subset, \%); 256$\times$256 patches.}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllccccccl}
+\toprule
+Dataset & Change regime & Train / Val / Test & 5\% & 10\% & 20\% & 40\% & 100\% & Split source \\
+\midrule
+LEVIR-CD & Buildings & 7120 / 1024 / 2048 & 356 (4.30) & 712 (4.83) & 1424 (4.32) & 2848 (4.37) & 7120 (4.59) & SemiCD-VL lists \\
+WHU-CD & Buildings & 5947 / 743 / 744 & 297 (1.69) & 594 (3.02) & 1189 (4.44) & 2378 (3.27) & 5947 (4.30) & SemiCD-VL lists \\
+CDD & Seasonal & 10000 / 2998 / 3000 & 500 (12.00) & 1000 (12.01) & 2000 (12.02) & 4000 (12.55) & 10000 (12.24) & Official split; subsets ours $^{a}$ \\
+CLCD & Cropland & 1440 / 480 / 480 & — & 144 (6.72) & — & — & 1440 (7.65) & Official split; subset ours $^{a}$ \\
+GVLM & Landslides & 4558 / 1519 / 1519 & — & 456 (8.25) & — & — & 4558 (6.52) & Official split; subset ours $^{a}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize $^{a}$ Random permutation of the training list (numpy default\_rng(2026)); nested 5/10/20/40\% (CDD) or 10\% (CLCD, GVLM); lists released with the paper.}
+\end{table*}

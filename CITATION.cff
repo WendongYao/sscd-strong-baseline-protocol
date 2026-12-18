@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "sscd-strong-baseline-protocol: code, splits and logs for revisiting semi-supervised remote sensing change detection"
+authors:
+  - family-names: Yao
+    given-names: Wendong
+    affiliation: "ADAPT SFI Research Centre, School of Computer Science, University College Dublin"
+  - family-names: Huang
+    given-names: Binhua
+    affiliation: "ADAPT SFI Research Centre, School of Computer Science, University College Dublin"
+  - family-names: Dev
+    given-names: Soumyabrata
+    affiliation: "ADAPT SFI Research Centre, School of Computer Science, University College Dublin"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-18"
+repository-code: "https://github.com/WendongYao/sscd-strong-baseline-protocol"

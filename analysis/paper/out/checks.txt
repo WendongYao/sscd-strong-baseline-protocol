@@ -1,0 +1,68 @@
+[OK] Table I/II literature values verified against published IEEE Xplore tables (2026-12-17). CutMix-CD has no in-domain WHU-CD result.
+[INFO] S5 prospective: collapses warned 1/1, false alarms on normal 0/27 (recorded: 1/1, 0/15). Retrospective set membership is defined in PLAN_CN.md, not reproduced here: S5 retrospective counts (recorded 9/10, 0/60) must be taken from that analysis.
+[OK ] gain_by_setting sup cdd R50 5%: canonical 74.373 vs recorded 74.37341411908467
+[OK ] gain_by_setting fm_gain cdd R50 5%: canonical 0.423 vs recorded 0.4231194655100505
+[OK ] gain_by_setting sup cdd R50 10%: canonical 78.673 vs recorded 78.67280840873718
+[OK ] gain_by_setting fm_gain cdd R50 10%: canonical -0.198 vs recorded -0.1981675624847412
+[OK ] gain_by_setting sup cdd R50 20%: canonical 82.207 vs recorded 82.20722675323486
+[OK ] gain_by_setting fm_gain cdd R50 20%: canonical -1.266 vs recorded -1.2661298116048176
+[OK ] gain_by_setting sup cdd R50 40%: canonical 83.623 vs recorded 83.62259864807129
+[OK ] gain_by_setting fm_gain cdd R50 40%: canonical -1.896 vs recorded -1.895538965861003
+[OK ] gain_by_setting sup levir R50 5%: canonical 76.055 vs recorded 76.055113474528
+[OK ] gain_by_setting fm_gain levir R50 5%: canonical 2.154 vs recorded 2.153752247492472
+[OK ] gain_by_setting sup levir R50-noPT 5%: canonical 64.308 vs recorded 64.30847247441609
+[OK ] gain_by_setting fm_gain levir R50-noPT 5%: canonical 3.673 vs recorded 3.673293193181356
+[OK ] gain_by_setting sup levir Swin-T 5%: canonical 79.474 vs recorded 79.47433193524678
+[OK ] gain_by_setting fm_gain levir Swin-T 5%: canonical 1.374 vs recorded 1.3736625512441
+[OK ] gain_by_setting sup levir R50 10%: canonical 78.379 vs recorded 78.37914029757182
+[OK ] gain_by_setting fm_gain levir R50 10%: canonical 1.414 vs recorded 1.4135400454203289
+[OK ] gain_by_setting sup levir R50 20%: canonical 79.751 vs recorded 79.75051999092102
+[OK ] gain_by_setting fm_gain levir R50 20%: canonical 1.078 vs recorded 1.0777870814005537
+[OK ] gain_by_setting sup levir R50 40%: canonical 81.02 vs recorded 81.01993203163147
+[OK ] gain_by_setting fm_gain levir R50 40%: canonical 0.55 vs recorded 0.549552838007609
+[OK ] gain_by_setting sup whu DINOv2-S 5%: canonical 64.947 vs recorded 64.94722763697307
+[OK ] gain_by_setting fm_gain whu DINOv2-S 5%: canonical 14.118 vs recorded 14.118220408757528
+[OK ] gain_by_setting sup whu R50 5%: canonical 63.663 vs recorded 63.662697871526085
+[OK ] gain_by_setting fm_gain whu R50 5%: canonical 9.985 vs recorded 9.985345602035522
+[OK ] gain_by_setting sup whu Swin-T 5%: canonical 71.946 vs recorded 71.94647590319316
+[OK ] gain_by_setting fm_gain whu Swin-T 5%: canonical 6.081 vs recorded 6.081144014994304
+[OK ] gain_by_setting sup whu R50 10%: canonical 60.597 vs recorded 60.59720516204834
+[OK ] gain_by_setting fm_gain whu R50 10%: canonical 16.174 vs recorded 16.174455483754475
+[OK ] gain_by_setting sup whu R50 20%: canonical 76.404 vs recorded 76.40430529912312
+[OK ] gain_by_setting fm_gain whu R50 20%: canonical 3.439 vs recorded 3.439035018285116
+[OK ] gain_by_setting sup whu R50 40%: canonical 79.605 vs recorded 79.60519393285115
+[OK ] gain_by_setting fm_gain whu R50 40%: canonical 2.808 vs recorded 2.807952960332235
+[OK ] iou.whu.R50.signed.sup.r5: canonical 63.663 vs recorded 63.66
+[OK ] iou.whu.R50.abs.sup.r5: canonical 59.985 vs recorded 59.99
+[OK ] iou.whu.R50.signed.fm.r5: canonical 73.648 vs recorded 73.65
+[OK ] iou.whu.R50.abs.fm.r5: canonical 75.735 vs recorded 75.74
+[OK ] iou.whu.R50.signed.um.r5: canonical 38.719 vs recorded 38.72
+[OK ] iou.whu.R50.abs.um.r5: canonical 73.805 vs recorded 73.8
+[OK ] iou.whu.R50.signed.um_fixed_teacher.r5: canonical 72.236 vs recorded 72.24
+[OK ] iou.whu.R50.signed.fixed_teacher_itself.r5: canonical 68.768 vs recorded 68.77
+[OK ] iou.whu.Swin-T.signed.um.r5: canonical 78.627 vs recorded 78.63
+[OK ] iou.levir.R50.signed.cutmixcd.r5: canonical 77.627 vs recorded 77.63
+[OK ] iou.whu.R50.signed.cutmixcd.r5: canonical 63.4 vs recorded 63.4
+[OK ] iou.levir.R50.signed.btc_vl.r5: canonical 78.207 vs recorded 78.21
+[OK ] iou.whu.R50.signed.btc_vl.r5: canonical 73.893 vs recorded 73.89
+[OK ] iou.whu.DINOv2-S.signed.sup.r5: canonical 64.947 vs recorded 64.95
+[OK ] iou.whu.DINOv2-S.signed.fm.r5: canonical 79.065 vs recorded 79.07
+[OK ] iou.whu.DINOv2-S.signed.um.r5: canonical 78.68 vs recorded 78.68
+[OK ] iou.clcd.R50.signed.sup.r10: canonical 34.751 vs recorded 34.75
+[OK ] iou.clcd.R50.signed.sup.r100: canonical 60.529 vs recorded 60.53
+[OK ] iou.gvlm.R50.signed.sup.r10: canonical 76.1 vs recorded 76.1
+[OK ] paired.whu.R50.r5.fmabs-fmsigned.iou: canonical 2.087 vs recorded 2.09
+[OK ] paired.whu.R50.r5.supabs-supsigned.iou: canonical -3.677 vs recorded -3.68
+[OK ] paired.whu.R50.r5.umabs-fmabs.iou: canonical -1.93 vs recorded -1.93
+[OK ] paired.whu.R50.r5.umabs-fmsigned.iou: canonical 0.157 vs recorded 0.16
+[OK ] paired.whu.R50.r5.um_fixed_teacher-fm.iou: canonical -1.412 vs recorded -1.41
+[OK ] official_um.whu.signed.r5.best: canonical 71.917 vs recorded 71.92
+[OK ] official_um.whu.signed.r5.last: canonical 41.69 vs recorded 41.69
+[OK ] official_um.whu.abs.r5.last: canonical 79.24 vs recorded 79.24
+[OK ] official_um.levir.abs.r5.best_minus_last: canonical 0.807 vs recorded 0.81
+[OK ] official_um.whu.abs.r5.best_minus_last: canonical 1.597 vs recorded 1.6
+[OK ] published_um.whu.PSPNet.r5.best_minus_last: canonical 6.0 vs recorded 6.0
+[OK ] published_um.whu.PSPNet.r20.best_minus_last: canonical 7.91 vs recorded 7.91
+[OK ] official_cutmixcd.levir.r5.best.iou: canonical 75.493 vs recorded 75.49
+[OK ] official_cutmixcd.levir.r5.latest.iou: canonical 72.357 vs recorded 72.36
+[DIFF] sd of WHU 10% sup local re-run (earlier text said 4.04): canonical 4.131 vs recorded 4.04

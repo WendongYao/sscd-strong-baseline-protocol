@@ -1,0 +1,4 @@
+tag,last_iou,best_iou,best_epoch,n_evals,seconds,exp_dir
+semicdvl_levir5_rep1,80.69,81.61,64,80,0,exp/exp-47/261205-0754_levir-5%-256_vlm-lighthead-r50_dm_fixmatch-095-disdrop-plev-ma-ce-uce_org-2e-02_1x1x8_eor_v0-10_a7916
+semicdvl_levir5_rep2,79.8,81.49,59,80,29659,exp/exp-47/261205-1929_levir-5%-256_vlm-lighthead-r50_dm_fixmatch-095-disdrop-plev-ma-ce-uce_org-2e-02_1x1x8_eor_v0-10_7811f
+semicdvl_levir5_rep3,79.12,81.67,52,80,29910,exp/exp-47/261206-1254_levir-5%-256_vlm-lighthead-r50_dm_fixmatch-095-disdrop-plev-ma-ce-uce_org-2e-02_1x1x8_eor_v0-10_37cb2

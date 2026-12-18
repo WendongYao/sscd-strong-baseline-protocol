@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\centering
+\caption{Gap between the best epoch and the last epoch (IoU points).}
+\label{tab:selection}
+\footnotesize
+\begin{tabular}{llllc}
+\toprule
+Source & Dataset & Runs & Best $-$ last & Selection set \\
+\midrule
+UniMatch, released log, DeepLabV3+ & LEVIR-CD & 5/10/20/40\%, 1 each & 0.51 [0.40–0.67] & test \\
+UniMatch, released log, PSPNet & LEVIR-CD & 5/10/20/40\%, 1 each & 0.74 [0.30–1.45] & test \\
+UniMatch, released log, DeepLabV3+ & WHU-CD & 5/10/20/40\%, 1 each & 1.12 [0.22–2.68] & test \\
+UniMatch, released log, PSPNet & WHU-CD & 5/10/20/40\%, 1 each & 4.40 [0.28–7.91] & test \\
+UniMatch, our reruns, .abs() kept & LEVIR-CD & 5\% (n=3) & 0.81 $\pm$ 0.36 & test \\
+UniMatch, our reruns, .abs() removed & LEVIR-CD & 5\% (n=3) & 0.11 $\pm$ 0.13 & test \\
+SemiCD-VL, our reruns & LEVIR-CD & 5\% (n=3) & 1.72 $\pm$ 0.82 & test \\
+UniMatch, our reruns, .abs() kept & WHU-CD & 5\% (n=3) & 1.60 $\pm$ 0.63 & test \\
+UniMatch, our reruns, .abs() removed & WHU-CD & 5\% (n=3) & 30.23 $\pm$ 26.28 & test \\
+SemiCD-VL, our reruns & WHU-CD & 5\% (n=3) & 1.12 $\pm$ 1.17 & test \\
+CutMix-CD, our reruns & LEVIR-CD & 5\% (n=3) & 3.14 $\pm$ 1.37 $^{a}$ & validation \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Released logs: mean over the four ratios (range in brackets). Our reruns: mean $\pm$ sd. $^{a}$ Best epoch chosen on the validation split; both epochs scored on test.}
+\end{table*}

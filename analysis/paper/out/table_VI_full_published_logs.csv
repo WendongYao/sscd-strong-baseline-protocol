@@ -1,0 +1,17 @@
+ds,decoder,ratio,best,best_epoch,last,n_epochs,best_minus_last
+levir,DeepLabv3Plus,5,80.69,65.0,80.29,80.0,0.4
+levir,DeepLabv3Plus,10,81.96,68.0,81.29,80.0,0.67
+levir,DeepLabv3Plus,20,81.72,47.0,81.21,80.0,0.51
+levir,DeepLabv3Plus,40,82.12,50.0,81.64,80.0,0.48
+levir,PSPNet,5,75.64,45.0,74.19,80.0,1.45
+levir,PSPNet,10,78.99,51.0,78.53,80.0,0.46
+levir,PSPNet,20,79.04,47.0,78.74,80.0,0.3
+levir,PSPNet,40,78.15,48.0,77.39,80.0,0.76
+whu,DeepLabv3Plus,5,80.18,73.0,79.96,80.0,0.22
+whu,DeepLabv3Plus,10,81.66,40.0,80.63,80.0,1.03
+whu,DeepLabv3Plus,20,81.72,28.0,79.04,80.0,2.68
+whu,DeepLabv3Plus,40,85.05,52.0,84.48,80.0,0.57
+whu,PSPNet,5,77.49,36.0,71.49,80.0,6.0
+whu,PSPNet,10,78.92,34.0,75.51,80.0,3.41
+whu,PSPNet,20,82.93,32.0,75.02,80.0,7.91
+whu,PSPNet,40,84.41,65.0,84.13,80.0,0.28

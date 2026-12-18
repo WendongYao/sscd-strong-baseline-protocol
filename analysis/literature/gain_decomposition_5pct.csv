@@ -1,0 +1,11 @@
+dataset,paper,protocol,lit_sup,lit_best,claimed_gain,A_strong_baseline,B_test_epoch_selection,C_remainder_over_our_sup,A_share,ours_sup,ours_fm_gain,ours_um_gain
+LEVIR,SemiCD,val,61.0,72.5,11.5,15.06,0.0,-3.56,1.31,76.06,2.15,2.98
+LEVIR,SemiCD-VL,test-best,69.3,81.9,12.6,6.76,1.72,4.12,0.54,76.06,2.15,2.98
+LEVIR,AdaSemiCD,not stated,61.0,77.7,16.7,15.06,0.0,1.64,0.9,76.06,2.15,2.98
+LEVIR,GTPC-SSCD,not stated,71.8,83.2,11.4,4.26,0.0,7.14,0.37,76.06,2.15,2.98
+WHU,SemiCD,val,50.0,65.8,15.8,13.66,0.0,2.14,0.86,63.66,9.99,-24.94
+WHU,SemiCD-VL,test-best,54.1,81.8,27.7,9.56,1.12,17.01,0.35,63.66,9.99,-24.94
+WHU,AdaSemiCD,not stated,50.0,67.8,17.8,13.66,0.0,4.14,0.77,63.66,9.99,-24.94
+WHU,GTPC-SSCD,not stated,41.4,83.0,41.6,22.26,0.0,19.34,0.54,63.66,9.99,-24.94
+CDD,AdaSemiCD,not stated,60.4,70.1,9.7,13.97,0.0,-4.27,1.44,74.37,0.42,1.86
+CDD,GTPC-SSCD,not stated,49.7,76.4,26.7,24.67,0.0,2.03,0.92,74.37,0.42,1.86

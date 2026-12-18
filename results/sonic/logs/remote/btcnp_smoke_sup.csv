@@ -1,0 +1,2 @@
+tag,dataset,seed,epochs,labelled,lambda_u,tau,cutmix_p,F1,Precision,Recall,cIoU,train_seconds,resumes,peak_gpu_gb
+btcnp_smoke_sup,whu_semi20,42,1,1189,0.0,0.99,0.5,0.28584909439086914,0.20994581282138824,0.4477147161960602,0.16675840318202972,17,0,7.89
