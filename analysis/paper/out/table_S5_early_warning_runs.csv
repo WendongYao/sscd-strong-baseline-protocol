@@ -107,3 +107,9 @@ whu_t_fm_r5_s44,retrospective-or-other,0.9459264599855806,False,0.95869028568267
 whu_t_um_r5_s42,retrospective-or-other,1.057164068299926,False,0.9414380788803101,normal,
 whu_t_um_r5_s43,retrospective-or-other,0.9939098660170522,False,0.9145851731300354,normal,
 whu_t_um_r5_s44,retrospective-or-other,1.0013210039630118,False,0.9252806305885315,normal,
+whu_dino_um_r5_s42,prospective,1.4521337946943484,False,0.8465023636817932,middle,"DINOv2-S Config 1 UniMatch (pre-registered prospective, PLAN 12-07)"
+whu_dino_um_r5_s43,prospective,1.1506382978723404,False,0.7518361210823059,middle,"DINOv2-S Config 1 UniMatch (pre-registered prospective, PLAN 12-07)"
+whu_dino_um_r5_s44,prospective,1.5591500158579132,True,0.6309772729873657,collapse,"DINOv2-S Config 1 UniMatch (pre-registered prospective, PLAN 12-07)"
+whu_dino2_um_r5_s42,prospective_posthoc_dino2,1.1534726620223772,False,0.9267961978912354,normal,"DINOv2-S Config 2 UniMatch (post-hoc LR, PLAN 12-08)"
+whu_dino2_um_r5_s43,prospective_posthoc_dino2,0.8955568378534334,False,0.9120338559150696,normal,"DINOv2-S Config 2 UniMatch (post-hoc LR, PLAN 12-08)"
+whu_dino2_um_r5_s44,prospective_posthoc_dino2,1.1368326603858232,False,0.934988260269165,normal,"DINOv2-S Config 2 UniMatch (post-hoc LR, PLAN 12-08)"

@@ -2,7 +2,7 @@
 
 Code, split lists, result tables and training logs for the manuscript
 *Revisiting Semi-Supervised Remote Sensing Change Detection Under Strong Supervised Baselines and Fixed Evaluation Protocols*
-(Wendong Yao, Binhua Huang, Soumyabrata Dev; under review). Archived copy: Zenodo DOI to be added on publication.
+(Wendong Yao, Binhua Huang, Soumyabrata Dev; under review). Archived on Zenodo: [10.5281/zenodo.25390593](https://doi.org/10.5281/zenodo.25390593) (all versions; resolves to the latest).
 
 No imagery is redistributed. All datasets are rebuilt from their official sources with the scripts in `code/data/`.
 
@@ -28,6 +28,7 @@ No imagery is redistributed. All datasets are rebuilt from their official source
 3. Build the data with `code/data/` (LEVIR-CD from the Hugging Face copy used by BTC, WHU-CD from the official archive, CDD from the official release, CLCD / GVLM from the Hugging Face releases used by BTC); the scripts check manifests.
 4. Launch commands, seeds (42, 43, 44) and configurations are in `code/runners/`. Results are written as one CSV row per run.
 5. Regenerate the tables, figures and `numbers.csv`: `python analysis/paper/export_tables.py --root <project root>` and `python analysis/paper/make_figures.py --pdf`.
+6. Regenerate Supplementary Tables S1-S7: `python analysis/paper/export_supplementary.py --root <project root>` (Fig. S1 additionally needs the rebuilt WHU-CD tiles and the seed-42 predictions, which are not redistributed).
 
 Protocol: about 6,000 iterations per low-label setting, last-epoch model, test split scored once, three seeds, paired rule (all three per-seed differences share a sign and the absolute mean difference exceeds the sum of the two sample standard deviations).
 

@@ -12,6 +12,7 @@ authors:
     given-names: Soumyabrata
     affiliation: "ADAPT SFI Research Centre, School of Computer Science, University College Dublin"
 license: MIT
-version: "0.1.0"
-date-released: "2026-12-18"
+doi: "10.5281/zenodo.25390593"
+version: "1.1.0"
+date-released: "2026-12-19"
 repository-code: "https://github.com/WendongYao/sscd-strong-baseline-protocol"

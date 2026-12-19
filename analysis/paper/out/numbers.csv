@@ -1677,7 +1677,11 @@ lit.levir.CutMix-CD.r5.A_strong_baseline,10.650000000000006,,,IoU points,our sup
 lit.levir.CutMix-CD.r5.claimed_gain,12.799999999999997,,,IoU points,78.21 − 65.41,P.LIT_CUTMIXCD
 lit.levir.r5.median_lit_sup,65.41,,5.0,IoU (%),median published R50 supervised IoU on LEVIR-CD 5% across 5 papers (incl. CutMix-CD),export_tables.table_II
 lit.levir.r5.median_A_strong_baseline,10.650000000000006,,5.0,IoU points,our R50 supervised 5% (76.06) − median published R50 supervised (65.41) across 5 papers,export_tables.table_II
-s5.prospective.collapse_warned,1.0,,1.0,count,prospective runs with final precision < 0.70 that the frozen rule warned,table_S5_early_warning_runs.csv
-s5.prospective.normal_false_alarms,0.0,,27.0,count,prospective runs with final precision >= 0.85 that the rule warned,table_S5_early_warning_runs.csv
+s5.retrospective.prefreeze_total,70.0,,,count,"pre-freeze retrospective runs with complete trajectories (PLAN 11-30 18:00: 10 collapse, 55 normal, 5 middle)",PLAN_CN.md
+s5.retrospective.prefreeze_normal,55.0,,,count,pre-freeze retrospective normal runs (final precision >= 0.85; 0/55 false alarms),PLAN_CN.md
+s5.retrospective.prefreeze_noncollapse,60.0,,,count,pre-freeze retrospective non-collapsing runs (55 normal + 5 middle; 0/60 false alarms),PLAN_CN.md
+s5.prospective.collapse_warned,2.0,,2.0,count,pre-registered prospective runs with final precision < 0.70 that the frozen rule warned (incl. DINOv2 Config 1),table_S5_early_warning_runs.csv
+s5.prospective.normal_false_alarms,0.0,,27.0,count,pre-registered prospective runs with final precision >= 0.85 that the rule warned,table_S5_early_warning_runs.csv
+s5.prospective.normal_incl_dino2,30.0,,,count,prospective normal runs including 3 post-hoc DINOv2-S Config 2 UniMatch runs (0/30 false alarms),table_S5_early_warning_runs.csv
 s5.prospective.normal_after_first_tally,12.0,,,count,CDD 20%/40% prospective runs finished after the first tally (0/15),table_S5_early_warning_runs.csv
-s5.prospective.middle,4.0,,32.0,count,prospective runs with 0.70 <= final precision < 0.85,table_S5_early_warning_runs.csv
+s5.prospective.middle,6.0,,35.0,count,pre-registered prospective runs with 0.70 <= final precision < 0.85 (incl. 2 DINOv2 Config 1),table_S5_early_warning_runs.csv

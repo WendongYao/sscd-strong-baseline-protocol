@@ -1,5 +1,5 @@
 [OK] Table I/II literature values verified against published IEEE Xplore tables (2026-12-17). CutMix-CD has no in-domain WHU-CD result.
-[INFO] S5 prospective: collapses warned 1/1, false alarms on normal 0/27 (recorded: 1/1, 0/15). Retrospective set membership is defined in PLAN_CN.md, not reproduced here: S5 retrospective counts (recorded 9/10, 0/60) must be taken from that analysis.
+[INFO] S5 prospective (pre-reg): collapses warned 2/2, normal false alarms 0/27 (incl. post-hoc DINOv2 Config 2: 0/30), middle 6.
 [OK ] gain_by_setting sup cdd R50 5%: canonical 74.373 vs recorded 74.37341411908467
 [OK ] gain_by_setting fm_gain cdd R50 5%: canonical 0.423 vs recorded 0.4231194655100505
 [OK ] gain_by_setting sup cdd R50 10%: canonical 78.673 vs recorded 78.67280840873718

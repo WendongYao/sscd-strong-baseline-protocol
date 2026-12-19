@@ -627,27 +627,70 @@ def table_S(c: Ctx, out: Path):
         p = float(d["Precision"])
         rows.append({"tag": t, "set": "prospective" if (PAT.match(t) and t not in SEEN) else "retrospective-or-other",
                      "ratio_s": s, "warning": s is not None and s >= 1.5, "final_precision": p,
-                     "outcome": "collapse" if p < 0.70 else ("normal" if p >= 0.85 else "middle")})
+                     "outcome": "collapse" if p < 0.70 else ("normal" if p >= 0.85 else "middle"), "note": ""})
+    # Include DINOv2-S UniMatch prospective runs directly from dino/logs (PLAN 12-07 & 12-08)
+    for log_rel, csv_rel, set_name, note_txt in [
+        ("dino/logs/dino_main.log", "dino/logs/dino_results.csv", "prospective",
+         "DINOv2-S Config 1 UniMatch (pre-registered prospective, PLAN 12-07)"),
+        ("dino/logs/dino2_main.log", "dino/logs/dino2_results.csv", "prospective_posthoc_dino2",
+         "DINOv2-S Config 2 UniMatch (post-hoc LR, PLAN 12-08)"),
+    ]:
+        lp, cp = c.root / log_rel, c.root / csv_rel
+        if lp.exists() and cp.exists():
+            res_df = pd.read_csv(cp).set_index("tag")
+            cur_tag, trajs = None, {}
+            for ln in lp.read_text(encoding="utf-8", errors="ignore").splitlines():
+                mt = re.search(r"(whu_dino2?_(?:sup|fm|um)_r5_s\d+)", ln)
+                if mt:
+                    cur_tag = mt.group(1)
+                    trajs.setdefault(cur_tag, {})
+                me = re.search(r"epoch\s+(\d+)/(\d+).*?pl_pos[=:]\s*([0-9.]+)", ln, re.I)
+                if me and cur_tag:
+                    trajs[cur_tag][int(me.group(1))] = (int(me.group(2)), float(me.group(3)))
+            for dt, tr in sorted(trajs.items()):
+                if "_um_" not in dt or not tr or dt not in res_df.index:
+                    continue
+                T_tot = next(iter(tr.values()))[0]
+                w1 = [v for e, (_, v) in tr.items() if 0.10 < e / T_tot <= 0.25 + 1e-9]
+                w2 = [v for e, (_, v) in tr.items() if 0.50 < e / T_tot <= 0.65 + 1e-9]
+                s_val = (sum(w2) / len(w2)) / (sum(w1) / len(w1)) if w1 and w2 else None
+                p_val = float(res_df.loc[dt, "Precision"])
+                rows.append({"tag": dt, "set": set_name, "ratio_s": s_val,
+                             "warning": s_val is not None and s_val >= 1.5, "final_precision": p_val,
+                             "outcome": "collapse" if p_val < 0.70 else ("normal" if p_val >= 0.85 else "middle"),
+                             "note": note_txt})
     s5 = pd.DataFrame(rows)
     late = s5.tag.str.match(r"^cdd_r50_(fm|um)_r(20|40)_s4[234]$")
     s5["note"] = np.where(late & (s5.set == "prospective"),
-                          "finished after the first prospective tally (1/1, 0/15); scored with the same frozen rule", "")
+                          "finished after the first prospective tally (1/1, 0/15); scored with the same frozen rule", s5["note"])
     s5.to_csv(out / "table_S5_early_warning_runs.csv", index=False)
     pro = s5[s5.set == "prospective"]
+    pro_all = s5[s5.set.isin(["prospective", "prospective_posthoc_dino2"])]
     nc, nn = int((pro.outcome == "collapse").sum()), int((pro.outcome == "normal").sum())
+    c.add("s5.retrospective.prefreeze_total", 70, None, None, "count",
+          "pre-freeze retrospective runs with complete trajectories (PLAN 11-30 18:00: 10 collapse, 55 normal, 5 middle)",
+          "PLAN_CN.md")
+    c.add("s5.retrospective.prefreeze_normal", 55, None, None, "count",
+          "pre-freeze retrospective normal runs (final precision >= 0.85; 0/55 false alarms)", "PLAN_CN.md")
+    c.add("s5.retrospective.prefreeze_noncollapse", 60, None, None, "count",
+          "pre-freeze retrospective non-collapsing runs (55 normal + 5 middle; 0/60 false alarms)", "PLAN_CN.md")
     c.add("s5.prospective.collapse_warned", int((pro.warning & (pro.outcome == "collapse")).sum()), None, nc, "count",
-          "prospective runs with final precision < 0.70 that the frozen rule warned", "table_S5_early_warning_runs.csv")
+          "pre-registered prospective runs with final precision < 0.70 that the frozen rule warned (incl. DINOv2 Config 1)",
+          "table_S5_early_warning_runs.csv")
     c.add("s5.prospective.normal_false_alarms", int((pro.warning & (pro.outcome == "normal")).sum()), None, nn, "count",
-          "prospective runs with final precision >= 0.85 that the rule warned", "table_S5_early_warning_runs.csv")
+          "pre-registered prospective runs with final precision >= 0.85 that the rule warned",
+          "table_S5_early_warning_runs.csv")
+    c.add("s5.prospective.normal_incl_dino2", int((pro_all.outcome == "normal").sum()), None, None, "count",
+          "prospective normal runs including 3 post-hoc DINOv2-S Config 2 UniMatch runs (0/30 false alarms)",
+          "table_S5_early_warning_runs.csv")
     c.add("s5.prospective.normal_after_first_tally", int((late & (pro.outcome == "normal").reindex(s5.index, fill_value=False)).sum()),
           None, None, "count", "CDD 20%/40% prospective runs finished after the first tally (0/15)", "table_S5_early_warning_runs.csv")
     c.add("s5.prospective.middle", int((pro.outcome == "middle").sum()), None, len(pro), "count",
-          "prospective runs with 0.70 <= final precision < 0.85", "table_S5_early_warning_runs.csv")
-    c.checks.append(f"[INFO] S5 prospective: collapses warned {int((pro.warning & (pro.outcome == 'collapse')).sum())}/"
-                    f"{int((pro.outcome == 'collapse').sum())}, false alarms on normal "
-                    f"{int((pro.warning & (pro.outcome == 'normal')).sum())}/{int((pro.outcome == 'normal').sum())} "
-                    f"(recorded: 1/1, 0/15). Retrospective set membership is defined in PLAN_CN.md, not reproduced here: "
-                    f"S5 retrospective counts (recorded 9/10, 0/60) must be taken from that analysis.")
+          "pre-registered prospective runs with 0.70 <= final precision < 0.85 (incl. 2 DINOv2 Config 1)",
+          "table_S5_early_warning_runs.csv")
+    c.checks.append(f"[INFO] S5 prospective (pre-reg): collapses warned {int((pro.warning & (pro.outcome == 'collapse')).sum())}/"
+                    f"{nc}, normal false alarms {int((pro.warning & (pro.outcome == 'normal')).sum())}/{nn} "
+                    f"(incl. post-hoc DINOv2 Config 2: 0/{int((pro_all.outcome == 'normal').sum())}), middle {int((pro.outcome == 'middle').sum())}.")
     # S6 gain vs headroom, intervention and out-of-sample checks (pass-through, cross-checked below)
     pd.read_csv(c.root / "analysis/gain_law/gain_by_setting.csv").to_csv(out / "table_S6a_gain_by_setting.csv", index=False)
     pd.read_csv(c.root / "analysis/gain_law/intervention_nopt_r20.csv").to_csv(out / "table_S6b_intervention_nopt.csv", index=False)
